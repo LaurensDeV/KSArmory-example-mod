@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!--
-  Generated from KSArmory edcf968f2f (2026-11-08) by tools/export-example-copy.py. Do not edit:
+  Generated from KSArmory 7bdeb2783a (2026-11-17) by tools/export-example-copy.py. Do not edit:
   the live file is src/KSArmory/KSArmoryGameData.xml
-  https://github.com/LaurensDeV/KSArmory/blob/edcf968f2f975b1bf77c90ac069052bf62d5dbf5/src/KSArmory/KSArmoryGameData.xml
+  https://github.com/LaurensDeV/KSArmory/blob/7bdeb2783a87a298ff84bd681daf7aef7bb7e831/src/KSArmory/KSArmoryGameData.xml
   Every Id is KSArmory's renamed from KSArmory_ to ExampleCopy_, so this loads beside it.
 -->
 <!--
@@ -879,6 +879,9 @@
         <Nozzles>
           <Nozzle KeyRef="Nozzle" />
         </Nozzles>
+        <!-- KSA's floor (RocketTemplate clamps to 1 ms): a shorter pulse is a finer attitude quantum
+           at no cost in peak authority. -->
+        <MinimumPulseTime Seconds="0.001" />
       </Rocket>
     </Rockets>
     <RocketCores Modify="Extend">
@@ -892,9 +895,6 @@
         </Reaction>
         <MaxPressure Bar="7" />
         <ThermalEfficiency Value="0.95" />
-        <!-- KSA's floor (CombustorTemplate clamps to 1 ms): a shorter pulse is a finer attitude quantum
-           at no cost in peak authority. -->
-        <MinimumPulseTime Seconds="0.001" />
       </Combustor>
     </RocketCores>
     <RocketNozzles Modify="Extend">
@@ -922,6 +922,7 @@
         <Nozzles>
           <Nozzle KeyRef="Nozzle" />
         </Nozzles>
+        <MinimumThrottle Value="0.01" />
       </Rocket>
     </Rockets>
     <RocketCores Modify="Extend">
@@ -934,7 +935,6 @@
         </Reaction>
         <MaxPressure Bar="7" />
         <ThermalEfficiency Value="0.95" />
-        <MinimumThrottle Value="0.01" />
       </Combustor>
     </RocketCores>
     <RocketNozzles Modify="Extend">

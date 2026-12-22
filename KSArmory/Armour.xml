@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Generated from KSArmory 7bdeb2783a (2026-11-17) by tools/export-example-copy.py. Do not edit:
+  Generated from KSArmory f6837a3c19 (2026-12-22) by tools/export-example-copy.py. Do not edit:
   the live file is src/KSArmory/KSArmory/Armour.xml
-  https://github.com/LaurensDeV/KSArmory/blob/7bdeb2783a87a298ff84bd681daf7aef7bb7e831/src/KSArmory/KSArmory/Armour.xml
+  https://github.com/LaurensDeV/KSArmory/blob/f6837a3c19b6f4d82d2c2c76f3b7fcec04ad765d/src/KSArmory/KSArmory/Armour.xml
   Every Id is KSArmory's renamed from KSArmory_ to ExampleCopy_, so this loads beside it.
 -->
 <!--

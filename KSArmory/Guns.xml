@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Generated from KSArmory 7bdeb2783a (2026-11-17) by tools/export-example-copy.py. Do not edit:
+  Generated from KSArmory f6837a3c19 (2026-12-22) by tools/export-example-copy.py. Do not edit:
   the live file is src/KSArmory/KSArmory/Guns.xml
-  https://github.com/LaurensDeV/KSArmory/blob/7bdeb2783a87a298ff84bd681daf7aef7bb7e831/src/KSArmory/KSArmory/Guns.xml
+  https://github.com/LaurensDeV/KSArmory/blob/f6837a3c19b6f4d82d2c2c76f3b7fcec04ad765d/src/KSArmory/KSArmory/Guns.xml
   Every Id is KSArmory's renamed from KSArmory_ to ExampleCopy_, so this loads beside it.
 -->
 <!--
@@ -208,6 +208,34 @@
     <Muzzle At="0.07726, 2.63549,  0.00000" />
     <Muzzle At="0.22055, 2.63549, -0.08272" />
     <Muzzle At="0.22055, 2.63549,  0.08272" />
+  </Launcher>
+
+  <!--
+    The F-16's APG-68 in air-combat mode: a radar looking out of the nose, as the jet's gun is aimed by
+    pointing the jet. ConeDeg="120" is its +/-60 degree scan.
+  -->
+  <Sensor Name="APG68" DisplayName="APG-68 radar"
+          Range="20000" ConeDeg="120" BoresightSource="PartForward"
+          ThreatRadius="3000" ThreatHorizonSeconds="15" LockSeconds="0.5"
+          MinTargetSpeed="0" Emits="true" />
+
+  <!--
+    The F-16's M61A1, in the left wing root behind the cockpit. Nothing trains: the pilot points the jet,
+    so there is no TurretMarker, and the gun is an empty subpart that only places the muzzle and its
+    axis along the nose. Its elevation travel is zero: the default forward floor holds a gun 15 degrees up. 511 rounds at 6,000 a minute is the real gun's: five seconds of trigger.
+  -->
+  <Launcher PartId="ExampleCopy_Prefab_F16" DisplayName="M61A1 Vulcan"
+            FireControlLabel="F-16 gun director"
+            Munition="20MM" Sensor="APG68"
+            GunsMarker="F16_Gun" GunMunition="20MM"
+            TurretPivot="0.00000, 0.00000, 0.00000" GunPivotFromTurret="2.25500, 1.60000, 0.71500"
+            SettleSeconds="0" SearchRadarFaces="0"
+            MinElevationDeg="0" MaxElevationDeg="0" ForwardMinElevationDeg="0" ForwardArcDeg="0" RestElevationDeg="0"
+            GunAmmo="511" GunRoundMassKg="0.26" GunRoundsPerMinute="6000"
+            GunBurstRounds="50" GunBurstGapSeconds="0" GunReloadSeconds="0"
+            GunSoundId="ExampleCopyM197"
+            ReloadSeconds="0">
+    <Muzzle At="0.00000, 1.00000, 0.00000" />
   </Launcher>
 
 </WeaponPack>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Generated from KSArmory 7bdeb2783a (2026-11-17) by tools/export-example-copy.py. Do not edit:
+  Generated from KSArmory f6837a3c19 (2026-12-22) by tools/export-example-copy.py. Do not edit:
   the live file is src/KSArmory/KSArmory/Strategic.xml
-  https://github.com/LaurensDeV/KSArmory/blob/7bdeb2783a87a298ff84bd681daf7aef7bb7e831/src/KSArmory/KSArmory/Strategic.xml
+  https://github.com/LaurensDeV/KSArmory/blob/f6837a3c19b6f4d82d2c2c76f3b7fcec04ad765d/src/KSArmory/KSArmory/Strategic.xml
   Every Id is KSArmory's renamed from KSArmory_ to ExampleCopy_, so this loads beside it.
 -->
 <!--
@@ -27,6 +27,9 @@
     steers, so they are drawn deflecting, further than the real few degrees. MaxLateralG="0.4": a tail kit
     steers with body lift off a slender 330 mm body, enough to correct a release error of a few hundred
     metres, not to glide; at 3 g it flew a kilometre of cross-range per kilometre of drop.
+    LateralGPerKpa="0.014" is a normal-force coefficient of about 0.5 on that body: the 0.4 g binds at
+    sea level, 0.2 g is left at 10 km and 250 m/s, and above the air the kit steers nothing. Body lift
+    comes at a few degrees of incidence, MaxAngleOfAttackDeg="10", and a bomb is slow to turn, 0.5 s.
 
     DragK is typed by hand rather than taken from mass and calibre: a bomb's drag rises steeply through
     the speed of sound, which no constant coefficient follows. It gives a Mk 82's terminal velocity, about
@@ -40,7 +43,8 @@
   <Munition Name="B61" DisplayName="B61 tactical bomb"
             BodyMarker="B61" BodyLength="3.556"
             FinMarker="Blade" FinsPerRound="4" FinHingeStation="-1.521" FinDeflectionDeg="12"
-            Guidance="Inertial" NavConstant="3" MaxLateralG="0.4"
+            Guidance="Inertial" NavConstant="3" MaxLateralG="0.4" LateralGPerKpa="0.014"
+            AirframeLagSeconds="0.5" MaxAngleOfAttackDeg="10"
             LaunchSpeed="4" BoostSeconds="0" BoostAccel="0"
             MinRange="0" MaxRange="20000" MaxFlightSeconds="300"
             DragK="1.25e-4" FuseRadius="0" FuseArmSeconds="4"
@@ -101,12 +105,13 @@
     gives a craft carrying it a ballistic computer.
 
     StoreMassKg="250": about what one Mk 21 weighs, taken off the bus as each leaves.
-    TrimAccelerationMetresPerSecond2="0.40": the four forward nozzles, 7.92 m/s in 20 s, measured.
+    TrimAccelerationMetresPerSecond2="0.38": the four forward nozzles, 7.92 m/s in 20 s measured on a bus carrying
+    500 kg, scaled to the 688.5 kg of a full tank.
     TrimWorstAxisExhaustVelocity is 2,912 / 1.414: an exhaust velocity of 2,912 m/s measured on this bus,
     with a sideways m/s costing 1.414 times an axial one (docs/ICBM-GUIDANCE.md).
     HopEngineThrustNewtons and HopEngineExhaustVelocity: 2.27 kg/s at 2,996 m/s, measured.
-    HopEngineAccelerationMetresPerSecond2="1.70": 95.3 m/s in 56 s on the loaded bus (docs/WIDE-SPREAD.md
-    step 5, C).
+    HopEngineAccelerationMetresPerSecond2="1.62": 95.3 m/s in 56 s on a loaded bus carrying 500 kg (docs/WIDE-SPREAD.md
+    step 5, C), scaled to the 688.5 kg of a full tank.
 
     ReleaseSpin is drawn only: each RV's two base motors, at 45 and 225 degrees round the axis, exhaust
     45 degrees off straight aft so their sideways pushes cancel and their turning adds. They light 2 s
@@ -115,9 +120,9 @@
   <Launcher PartId="ExampleCopy_Prefab_MirvBus" DisplayName="Heavy MIRV Bus"
             FireControlLabel="Warhead deployment"
             Munition="MK21" Sensor="MIRVBUS" StoreMassKg="250" TubeArmamentLabel="Warheads"
-            TrimAccelerationMetresPerSecond2="0.40" TrimWorstAxisExhaustVelocity="2059.4059405940593"
+            TrimAccelerationMetresPerSecond2="0.38" TrimWorstAxisExhaustVelocity="2059.4059405940593"
             HopEngineThrustNewtons="6800" HopEngineExhaustVelocity="2996"
-            HopEngineAccelerationMetresPerSecond2="1.70"
+            HopEngineAccelerationMetresPerSecond2="1.62"
             MuzzleForwardOffset="0" LaunchAlongTube="true" EjectAwayFromMount="0" LaunchLoft="0"
             MuzzleOffset="0" SettleSeconds="0">
     <Tube Position="3.04000,  0.86000,  0.00000" Direction="1, 0, 0" />
